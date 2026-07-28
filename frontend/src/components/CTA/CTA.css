@@ -1,0 +1,62 @@
+.cta{
+    padding:90px 8%;
+    background:linear-gradient(135deg,#2563EB,#1E3A8A);
+}
+
+.cta-content{
+    max-width:900px;
+    margin:auto;
+    text-align:center;
+    color:white;
+}
+
+.cta h2{
+    font-size:46px;
+    margin-bottom:20px;
+}
+
+.cta p{
+    font-size:20px;
+    line-height:1.8;
+    margin-bottom:40px;
+    opacity:.95;
+}
+
+.cta-buttons{
+    display:flex;
+    justify-content:center;
+    gap:20px;
+    flex-wrap:wrap;
+}
+
+.cta-primary{
+    background:white;
+    color:#2563EB;
+    padding:16px 35px;
+    border:none;
+    border-radius:10px;
+    font-size:17px;
+    font-weight:600;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cta-primary:hover{
+    transform:translateY(-4px);
+}
+
+.cta-secondary{
+    background:transparent;
+    border:2px solid white;
+    color:white;
+    padding:16px 35px;
+    border-radius:10px;
+    font-size:17px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.cta-secondary:hover{
+    background:white;
+    color:#2563EB;
+}
