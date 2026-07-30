@@ -4,7 +4,7 @@ import Home from "../pages/Home/Home";
 import Login from "../pages/Login/Login";
 import Register from "../pages/Register/Register";
 import Services from "../pages/Services/Services";
-import Bookings from "../pages/Bookings/Bookings";
+
 import Profile from "../pages/Profile/Profile";
 import AdminDashboard from "../pages/Admin/AdminDashboard";
 import ProviderDashboard from "../pages/Provider/ProviderDashboard";
@@ -13,7 +13,8 @@ import Reviews from "../pages/Reviews/Reviews";
 
 import MainLayout from "../layouts/MainLayout";
 import ProtectedRoute from "./ProtectedRoute";
-import Booking from "../pages/Bookings/Bookings";
+import Booking from "../pages/Booking/Booking";
+import Bookings from "../pages/Bookings/Bookings";
 
 function AppRoutes() {
   return (

@@ -1,124 +1,79 @@
-import "./Booking.css";
-import { useLocation, useNavigate } from "react-router-dom";
-import { useState } from "react";
-import { createBooking } from "../../services/bookingService";
+import { useEffect, useState } from "react";
+import { getUserBookings } from "../../services/bookingService";
+import "./Bookings.css";
 
-function Booking() {
+function Bookings() {
 
-  const navigate = useNavigate();
-  const { state } = useLocation();
+  const [bookings, setBookings] = useState([]);
 
-  const service = state?.service;
+  useEffect(() => {
 
-  const [formData, setFormData] = useState({
+    loadBookings();
 
-    address: "",
-    bookingDate: ""
+  }, []);
 
-  });
-
-  const handleChange = (e) => {
-
-    setFormData({
-
-      ...formData,
-      [e.target.name]: e.target.value
-
-    });
-
-  };
-
-  const handleSubmit = async (e) => {
-
-    e.preventDefault();
+  const loadBookings = async () => {
 
     try {
 
-      const booking = {
+      const email = localStorage.getItem("email");
 
-        userEmail: localStorage.getItem("email"),
-        serviceName: service.name,
-        price: service.price,
-        address: formData.address,
-        bookingDate: formData.bookingDate
+      const response = await getUserBookings(email);
 
-      };
-
-      await createBooking(booking);
-
-      alert("Booking Created Successfully");
-
-      navigate("/bookings");
+      setBookings(response.data);
 
     } catch (error) {
 
       console.log(error);
 
-      alert("Booking Failed");
-
     }
 
   };
 
-  if (!service) {
-
-    return <h2>Service Not Found</h2>;
-
-  }
-
   return (
 
-    <div className="booking-page">
+    <div className="bookings-page">
 
-      <div className="booking-card">
+      <h1>My Bookings</h1>
 
-        <h1>Book Service</h1>
+      {
 
-        <h2>{service.name}</h2>
+        bookings.length === 0 ?
 
-        <h3>₹ {service.price}</h3>
+          <h2>No Bookings Found</h2>
 
-        <form onSubmit={handleSubmit}>
+          :
 
-          <input
+          bookings.map((booking) => (
 
-            type="text"
+            <div
+              className="booking-card"
+              key={booking.id}
+            >
 
-            name="address"
+              <h2>{booking.serviceName}</h2>
 
-            placeholder="Enter Address"
+              <p>
 
-            value={formData.address}
+                <strong>Email :</strong>
 
-            onChange={handleChange}
+                {booking.userEmail}
 
-            required
+              </p>
 
-          />
+              <p>
 
-          <input
+                <strong>Status :</strong>
 
-            type="date"
+                {booking.status}
 
-            name="bookingDate"
+              </p>
 
-            value={formData.bookingDate}
+            </div>
 
-            onChange={handleChange}
+          ))
 
-            required
-
-          />
-
-          <button>
-
-            Confirm Booking
-
-          </button>
-
-        </form>
-
-      </div>
+      }
 
     </div>
 
@@ -126,4 +81,4 @@ function Booking() {
 
 }
 
-export default Booking;
+export default Bookings;
